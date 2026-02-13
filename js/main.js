@@ -24,6 +24,11 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
+// --- Game objects (declared early so resizeCanvas can reference them) ---
+let world, camera, renderer, input, player, ui;
+let gameState = STATE.PLAYING;
+let lastSaveY = null; // track when to auto-save
+
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
@@ -33,11 +38,6 @@ function resizeCanvas() {
 
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
-
-// --- Game objects ---
-let world, camera, renderer, input, player, ui;
-let gameState = STATE.PLAYING;
-let lastSaveY = null; // track when to auto-save
 
 function initGame(savedData) {
   const seed = savedData ? savedData.seed : (Date.now() ^ 0xDEAD);
